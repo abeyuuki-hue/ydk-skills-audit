@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YDK グローバルスキル週次監査ボード</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --heading: #f0f6fc;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { color: var(--heading); font-size: 1.6rem; }
+    .time-badge { font-size: 0.85rem; color: #8b949e; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-val { font-size: 2rem; font-weight: bold; color: var(--accent); }
+    .stat-val.safe { color: var(--green); }
+    .stat-val.warn { color: var(--yellow); }
+    .stat-label { font-size: 0.85rem; color: #8b949e; margin-top: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #21262d; color: var(--heading); font-weight: 600; }
+    tr:hover { background: #1f242c; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: rgba(63, 185, 80, 0.2); color: var(--green); border: 1px solid var(--green); }
+    .badge-warn { background: rgba(210, 153, 34, 0.2); color: var(--yellow); border: 1px solid var(--yellow); }
+    .badge-info { background: rgba(88, 166, 255, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    .tag-lock { background: #238636; color: white; }
+    .tag-custom { background: #388bfd; color: white; }
+    .scope-tag { font-size: 0.75rem; color: #8b949e; }
+    .threat-safe { color: var(--green); font-weight: bold; }
+    .threat-alert { color: var(--red); font-weight: bold; }
+    .desc-cell { color: #8b949e; max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🛡️ YDK グローバルスキル週次監査ボード</h1>
+        <p class="time-badge">最終監査実行: 2026-12-09T08:13:56 | YDK-Server DB 同期済</p>
+      </div>
+      <div>
+        <span class="badge badge-ok">安全スコア: 38 / 100</span>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">206</div>
+        <div class="stat-label">監査対象スキル総数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val safe">96</div>
+        <div class="stat-label">公式 Lock 登録済</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">110</div>
+        <div class="stat-label">自律開発・カスタム</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val warn">20</div>
+        <div class="stat-label">危険パターン検出件数</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>スキル名</th>
+          <th>スコープ</th>
+          <th>Lock状態</th>
+          <th>監査状態</th>
+          <th>脅威件数</th>
+          <th>概要説明</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>agent-browser</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Browser automation CLI for AI agents. Use when the user needs to interact with">\"Browser automation CLI for AI agents. Use when the user needs to interact with</td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop-ffi</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop-windows</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>ai-sdk</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Answer questions about the AI SDK and help build AI-powered features. Use when d">Answer questions about the AI SDK and help build AI-powered features. Use when d</td>
+        </tr>
+        
+        <tr>
+          <td><strong>brainstorming</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="You MUST use this before any creative work - creating features, building compone">You MUST use this before any creative work - creating features, building compone</td>
+        </tr>
+        
+        <tr>
+          <td><strong>chrome-extensions</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"> Build and publish Chrome Extensions using Manifest V3 best practices. Use th">\"> Build and publish Chrome Extensions using Manifest V3 best practices. Use th</td>
+        </tr>
+        
+        <tr>
+          <td><strong>crawl4ai</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when scraping JavaScript-heavy pages or SPAs, crawling multiple URLs concu">\"Use when scraping JavaScript-heavy pages or SPAs, crawling multiple URLs concu</td>
+        </tr>
+        
+        <tr>
+          <td><strong>diagnosing-superpowers</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Use when a superpowers session went wrong and your human partner wants to know w">Use when a superpowers session went wrong and your human partner wants to know w</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dispatching-parallel-agents</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when facing 2+ independent tasks that can be worked on without shared stat">\"Use when facing 2+ independent tasks that can be worked on without shared stat</td>
+        </tr>
+        
+        <tr>
+          <td><strong>executing-plans</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"\\\"\\\\"\\\\\"Use when executing an implementation plan in the current ses">\"\\"\\\"\\\\"\\\\\"Use when executing an implementation plan in the current ses</td>
+        </tr>
+        
+        <tr>
+          <td><strong>find-skills</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Helps users discover and install agent skills when they ask questions like "how ">Helps users discover and install agent skills when they ask questions like "how </td>
+        </tr>
+        
+        <tr>
+          <td><strong>gemini-enterprise-agent-builder</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)">\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gemini-enterprise-datastore</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)">\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gemini-enterprise-local-bridge</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Google Cloud Gemini Enterprise (Vertex AI Agent Builder) から社内ローカルネットワーク上のPC（YD">\"Google Cloud Gemini Enterprise (Vertex AI Agent Builder) から社内ローカルネットワーク上のPC（YD</td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-adk-code</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-deploy</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-eval</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-observability</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-publish</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-scaffold</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-workflow</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-antigravity-sdk</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Design, implement, and debug autonomous AI agents and multi-agent systems using ">Design, implement, and debug autonomous AI agents and multi-agent systems using </td>
+        </tr>
+        
+        <tr>
+          <td><strong>line-liff-automation</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"LINE公式アカウント、Messaging API、LINEミニアプリ、およびLIFF (LINE Front-end Framework) を自動で操作・">\"LINE公式アカウント、Messaging API、LINEミニアプリ、およびLIFF (LINE Front-end Framework) を自動で操作・</td>
+        </tr>
+        
+        <tr>
+          <td><strong>local-code</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- Antigravity CLI (/local-code) やチャットから、クラウド側のトークンやシート枠を一切消費せず、YDK 3拠点ローカルAIク">\">- Antigravity CLI (/local-code) やチャットから、クラウド側のトークンやシート枠を一切消費せず、YDK 3拠点ローカルAIク</td>
+        </tr>
+        
+        <tr>
+          <td><strong>microsoft-foundry</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agent">Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agent</td>
+        </tr>
+        
+        <tr>
+          <td><strong>modern-web-guidance</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="|">|</td>
+        </tr>
+        
+        <tr>
+          <td><strong>next-dev-loop</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>notebooklm</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td><span class="threat-alert">⚠️ 8</span></td>
+          <td class="desc-cell" title="Install, authenticate, troubleshoot, and operate Gemini Notebook through the not">Install, authenticate, troubleshoot, and operate Gemini Notebook through the not</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-changelog-update</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Prepare or rewrite REA release changelogs and GitHub release notes from pinned">\"Prepare or rewrite REA release changelogs and GitHub release notes from pinned</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-ci-tests-audit</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Audit REA CI and test suites for correctness, fixture drift, false passes, and">\"Audit REA CI and test suites for correctness, fixture drift, false passes, and</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-tool-design</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Design or change REA investigation tools, CLI/MCP contracts, provider capabili">\"Design or change REA investigation tools, CLI/MCP contracts, provider capabili</td>
+        </tr>
+        
+        <tr>
+          <td><strong>requesting-code-review</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when completing tasks, implementing major features, or before merging to v">\"Use when completing tasks, implementing major features, or before merging to v</td>
+        </tr>
+        
+        <tr>
+          <td><strong>reverse-engineer-anything</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and">\"Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and</td>
+        </tr>
+        
+        <tr>
+          <td><strong>saga</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Run an autonomous, spec-driven development "saga" for medium-to-large features u">Run an autonomous, spec-driven development "saga" for medium-to-large features u</td>
+        </tr>
+        
+        <tr>
+          <td><strong>subagent-driven-development</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"\\\"\\\\"\\\\\"Use when executing implementation plans with independent tas">\"\\"\\\"\\\\"\\\\\"Use when executing implementation plans with independent tas</td>
+        </tr>
+        
+        <tr>
+          <td><strong>tailscale</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td><span class="threat-alert">⚠️ 2</span></td>
+          <td class="desc-cell" title=">-">>-</td>
+        </tr>
+        
+        <tr>
+          <td><strong>team-agent-orchestration</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Run team-based orchestration for agent squads: work items with owners and scope,">Run team-based orchestration for agent squads: work items with owners and scope,</td>
+        </tr>
+        
+        <tr>
+          <td><strong>test-driven-development</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when implementing any feature or bugfix, before writing implementation cod">\"Use when implementing any feature or bugfix, before writing implementation cod</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ui-ux-pro-max</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="UI/UX design intelligence for web, mobile, and desktop. This skill should be use">UI/UX design intelligence for web, mobile, and desktop. This skill should be use</td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-cli-with-tokens</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Deploy and manage projects on Vercel using token-based authentication. Use when ">Deploy and manage projects on Vercel using token-based authentication. Use when </td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-react-best-practices</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-info">NOTICE</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="—">—</td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-react-view-transitions</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"\\\"\\\\"\\\\\"Guide for implementing smooth, native-feeling animations usi">\"\\"\\\"\\\\"\\\\\"Guide for implementing smooth, native-feeling animations usi</td>
+        </tr>
+        
+        <tr>
+          <td><strong>verification-before-completion</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when about to claim work is complete, fixed, or passing, before committing">\"Use when about to claim work is complete, fixed, or passing, before committing</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-design-guidelines</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Review UI code for Web Interface Guidelines compliance. Use when asked to "revie">Review UI code for Web Interface Guidelines compliance. Use when asked to "revie</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-research</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Searches multiple web sources, synthesizes findings, and produces cited resear">\"Searches multiple web sources, synthesizes findings, and produces cited resear</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-search</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Web search and content extraction with Tavily and Exa via inference.sh CLI. Apps">Web search and content extraction with Tavily and Exa via inference.sh CLI. Apps</td>
+        </tr>
+        
+        <tr>
+          <td><strong>writing-plans</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when you have a spec or requirements for a multi-step task, before touchin">\"Use when you have a spec or requirements for a multi-step task, before touchin</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-agent-orchestrator</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDKシステムの全エージェント群（PC2ローカルOllama、PC2 Eigent 8専門エージェントWorkforce、PC2 Agent Server ">\"YDKシステムの全エージェント群（PC2ローカルOllama、PC2 Eigent 8専門エージェントWorkforce、PC2 Agent Server </td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-aprint-studio</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"C:\\Program Files\\Aprint_x64 (Aprint Ver26.0) の全機能をAIエージェント向けにリビルドした『YDK A">\"\\"C:\\Program Files\\Aprint_x64 (Aprint Ver26.0) の全機能をAIエージェント向けにリビルドした『YDK A</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-browser-context-remediator</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"ブラウジング中のWebページ（Chrome / Edge 全プロファイルの直近閲覧タブ・開いているウィンドウ・エラーメッセージ内URL）を自動読み込みし、現">\"ブラウジング中のWebページ（Chrome / Edge 全プロファイルの直近閲覧タブ・開いているウィンドウ・エラーメッセージ内URL）を自動読み込みし、現</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-gcp-cost-quota-optimizer</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Vertex AI / Gemini Enterprise の「429 Resource exhausted」エラーの根本解決・再発防止、および Googl">\"Vertex AI / Gemini Enterprise の「429 Resource exhausted」エラーの根本解決・再発防止、および Googl</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-google-site-updater</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- 登録したGoogleアカウントのGoogleサイトを、既定のフォルダ（Dropzone）にアップロードされた資料（PDF、画像、Excel/CSV、M">\">- 登録したGoogleアカウントのGoogleサイトを、既定のフォルダ（Dropzone）にアップロードされた資料（PDF、画像、Excel/CSV、M</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-highspeed-share</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK 全デバイス高速有線・ローカル共有ハブ (`C:\YDK_Shared` / v2.0.0) をAIエージェントから直接操作・管理するスキル。2.5G">\"YDK 全デバイス高速有線・ローカル共有ハブ (`C:\YDK_Shared` / v2.0.0) をAIエージェントから直接操作・管理するスキル。2.5G</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-kali-agent</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Antigravity-adapted Kali Linux (Microsoft Store 9PKR34TNCV07) Dual-Engine securi">Antigravity-adapted Kali Linux (Microsoft Store 9PKR34TNCV07) Dual-Engine securi</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-material-overlord</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDKシステム全8階層・53体のAIエージェントの頂点に君臨する最高統括ボス「YDKマテリアル（全AI統括ボス・頼れる姉 / BOSS-00）」を召喚・操作">\"YDKシステム全8階層・53体のAIエージェントの頂点に君臨する最高統括ボス「YDKマテリアル（全AI統括ボス・頼れる姉 / BOSS-00）」を召喚・操作</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-bluelace-freecad-ai-studio</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_05_bluelace_freecad_ai_studio.md) から自動生成された「BlueL">\"Geminiノートブック専用DB (TargetSpec_05_bluelace_freecad_ai_studio.md) から自動生成された「BlueL</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-cue-nanami-instant-print-card</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_04_cue_nanami_instant_print_card.md) から自動生成された「YD">\"Geminiノートブック専用DB (TargetSpec_04_cue_nanami_instant_print_card.md) から自動生成された「YD</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-gdock-mfp-ai-filing</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (複合機ファイリンク.pdf) から自動生成された「YDK G-DOCK 複合機AIファイリング＆スロット型自動仕分けシス">\"Geminiノートブック専用DB (複合機ファイリンク.pdf) から自動生成された「YDK G-DOCK 複合機AIファイリング＆スロット型自動仕分けシス</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-gemini-code-material-mcp</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (gemini-code-1793449836887.md) から自動生成された「YDK Material & MCP H">\"Geminiノートブック専用DB (gemini-code-1793449836887.md) から自動生成された「YDK Material & MCP H</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-material-order-margin-simulator</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_01_YDK_現場資材即時手配＆粗利シミュレーター.md) から自動生成された「YDK 現場資材・">\"Geminiノートブック専用DB (TargetSpec_01_YDK_現場資材即時手配＆粗利シミュレーター.md) から自動生成された「YDK 現場資材・</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-equipment-quick-check</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Geminiノートブック専用DB (TargetSpec_Auto_pc2_equipment_quick_check.md) から自動生成された「🎯">\"\\"Geminiノートブック専用DB (TargetSpec_Auto_pc2_equipment_quick_check.md) から自動生成された「🎯</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-microapps-db-suite</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_02_pc2_microapps_db_suite.md) から自動生成された「YDK-PC2 全">\"Geminiノートブック専用DB (TargetSpec_02_pc2_microapps_db_suite.md) から自動生成された「YDK-PC2 全</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-smartport-direct-uploader</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_03_pc2_smartport_direct_uploader.md) から自動生成された「YD">\"Geminiノートブック専用DB (TargetSpec_03_pc2_smartport_direct_uploader.md) から自動生成された「YD</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nmap-toolkit</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Nmap 7.992 (nmap-7.992-1.src.rpm) からリビルドされたAIエージェント向けネットワーク資産管理・診断ツール＆リファレンスDB">\"Nmap 7.992 (nmap-7.992-1.src.rpm) からリビルドされたAIエージェント向けネットワーク資産管理・診断ツール＆リファレンスDB</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-notebook-feature-builder</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"開発時の目標となる参考資料（仕様書・PDF・Markdown・JSON・CSV・HTML等）を専用フォルダ（Target_Reference_Dropzon">\"開発時の目標となる参考資料（仕様書・PDF・Markdown・JSON・CSV・HTML等）を専用フォルダ（Target_Reference_Dropzon</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-npcap-diagnostics</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Npcap 1.89 & Npcap SDK 1.16 をAIエージェント用にリビルドした統合ネットワーク診断・パケット解析・YDKインフラ疎通監視ス">\"\\"Npcap 1.89 & Npcap SDK 1.16 をAIエージェント用にリビルドした統合ネットワーク診断・パケット解析・YDKインフラ疎通監視ス</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-physical-kvm</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"AI-driven hardware IP-KVM & CH9329 virtual HID controller for headless BIOS au">\"AI-driven hardware IP-KVM & CH9329 virtual HID controller for headless BIOS au</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-sherlock-osint</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Antigravity-rebuilt Debian Kali Sherlock OSINT (salsa.debian.org/pkg-security-te">Antigravity-rebuilt Debian Kali Sherlock OSINT (salsa.debian.org/pkg-security-te</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-smart-seal-studio</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK スマート電子印鑑スタジオ（YDK Smart Seal Studio v2.3.0）をAIエージェントから直接操作し、会社実印（株式会社YDKリノベ">\"YDK スマート電子印鑑スタジオ（YDK Smart Seal Studio v2.3.0）をAIエージェントから直接操作し、会社実印（株式会社YDKリノベ</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-task-tracker</strong></td>
+          <td><span class="scope-tag">agents_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"マスター（阿部裕樹様）の忘れ防止のため、全計画の進捗状況と残タスク（Residual Tasks）の確認・更新・エージェント間共有を行うスキル。会話開始時の">\"マスター（阿部裕樹様）の忘れ防止のため、全計画の進捗状況と残タスク（Residual Tasks）の確認・更新・エージェント間共有を行うスキル。会話開始時の</td>
+        </tr>
+        
+        <tr>
+          <td><strong>accidental-data-loss-prevention</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| **STOP AND VERIFY**: Before running any command or tool that results in irre">\"| **STOP AND VERIFY**: Before running any command or tool that results in irre</td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-browser</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Browser automation CLI for AI agents. Use when the user needs to interact with">\"Browser automation CLI for AI agents. Use when the user needs to interact with</td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop-ffi</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>agent-desktop-windows</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>agentic-workflows</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Route gh-aw workflow design/create/debug/upgrade requests to the right prompts">\"Route gh-aw workflow design/create/debug/upgrade requests to the right prompts</td>
+        </tr>
+        
+        <tr>
+          <td><strong>agy-customizations</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- Comprehensive guide and reference for the Antigravity Customization System.">\">- Comprehensive guide and reference for the Antigravity Customization System.</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ai-elements</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Build AI chat interfaces using ai-elements components — conversations, message">\"Build AI chat interfaces using ai-elements components — conversations, message</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ai-sdk</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Answer questions about the AI SDK and help build AI-powered features. Use when d">Answer questions about the AI SDK and help build AI-powered features. Use when d</td>
+        </tr>
+        
+        <tr>
+          <td><strong>anatomy</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Build crafted, highly detailed, interactive isometric SVG figures that explain">\"Build crafted, highly detailed, interactive isometric SVG figures that explain</td>
+        </tr>
+        
+        <tr>
+          <td><strong>antigravity_guide</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Provides a comprehensive guide, quick reference, and sitemap for Google Antigr">\"Provides a comprehensive guide, quick reference, and sitemap for Google Antigr</td>
+        </tr>
+        
+        <tr>
+          <td><strong>app-conversion</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when reverse-engineering, rebuilding, cloning, or converting an existing d">\"Use when reverse-engineering, rebuilding, cloning, or converting an existing d</td>
+        </tr>
+        
+        <tr>
+          <td><strong>bigquery-data-transfer-service</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Discovers and inspects BigQuery Data Transfer Service (DTS) configurations. Us">\"Discovers and inspects BigQuery Data Transfer Service (DTS) configurations. Us</td>
+        </tr>
+        
+        <tr>
+          <td><strong>bigquery-sql</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Provides BigQuery SQL query optimization techniques, execution best practices,">\"Provides BigQuery SQL query optimization techniques, execution best practices,</td>
+        </tr>
+        
+        <tr>
+          <td><strong>brainstorming</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="You MUST use this before any creative work - creating features, building compone">You MUST use this before any creative work - creating features, building compone</td>
+        </tr>
+        
+        <tr>
+          <td><strong>browser-testing-with-devtools</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Tests in real browsers via Chrome DevTools MCP. Use when building or debugging">\"Tests in real browsers via Chrome DevTools MCP. Use when building or debugging</td>
+        </tr>
+        
+        <tr>
+          <td><strong>building-data-apps</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Build modern data apps, dashboards, and interactive reports using either Rea">\"| Build modern data apps, dashboards, and interactive reports using either Rea</td>
+        </tr>
+        
+        <tr>
+          <td><strong>cadiy3d-cad-automation</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"CLIからcaDIY3Dを自動起動・制御し、木工・建具（框ドア等）の3Dモデリング、ブーリアン差分溝切削、高精細2ページ製図PDF生成、Googleドライブ">\"CLIからcaDIY3Dを自動起動・制御し、木工・建具（框ドア等）の3Dモデリング、ブーリアン差分溝切削、高精細2ページ製図PDF生成、Googleドライブ</td>
+        </tr>
+        
+        <tr>
+          <td><strong>clasp-gas-automation</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- Google Apps Script (GAS) の自動取得、構文チェック、push、および自動デプロイを行うスキル。 ブラウザでGASエディタを開く">\">- Google Apps Script (GAS) の自動取得、構文チェック、push、および自動デプロイを行うスキル。 ブラウザでGASエディタを開く</td>
+        </tr>
+        
+        <tr>
+          <td><strong>code-review-and-quality</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Conducts multi-axis code review. Use before merging any change. Use when revie">\"Conducts multi-axis code review. Use before merging any change. Use when revie</td>
+        </tr>
+        
+        <tr>
+          <td><strong>council</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Run a model-diverse subagent council to investigate the same problem from mult">\"Run a model-diverse subagent council to investigate the same problem from mult</td>
+        </tr>
+        
+        <tr>
+          <td><strong>crawl4ai</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when scraping JavaScript-heavy pages or SPAs, crawling multiple URLs concu">\"Use when scraping JavaScript-heavy pages or SPAs, crawling multiple URLs concu</td>
+        </tr>
+        
+        <tr>
+          <td><strong>create-skill</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="A clear, specific description of what this skill does and when to use it.">A clear, specific description of what this skill does and when to use it.</td>
+        </tr>
+        
+        <tr>
+          <td><strong>data-autocleaning</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Automated data quality and transformation capabilities for Dataform/dbt/BigQue">\"Automated data quality and transformation capabilities for Dataform/dbt/BigQue</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dataform-bigquery</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Expertise in generating clean, correct, and efficient Dataform pipeline code f">\"Expertise in generating clean, correct, and efficient Dataform pipeline code f</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dbt-bigquery</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Expert guidance for creating, modifying, and optimizing dbt pipelines for BigQ">\"Expert guidance for creating, modifying, and optimizing dbt pipelines for BigQ</td>
+        </tr>
+        
+        <tr>
+          <td><strong>debugging-and-error-recovery</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Guides systematic root-cause debugging. Use when tests fail, builds break, som">\"Guides systematic root-cause debugging. Use when tests fail, builds break, som</td>
+        </tr>
+        
+        <tr>
+          <td><strong>deploy-to-vercel</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Deploy applications and websites to Vercel. Use when the user requests deploym">\"Deploy applications and websites to Vercel. Use when the user requests deploym</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dev-auth-shortcuts</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Set up development authentication shortcuts (token generators and /dev-login e">\"Set up development authentication shortcuts (token generators and /dev-login e</td>
+        </tr>
+        
+        <tr>
+          <td><strong>diagnosing-superpowers</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Use when a superpowers session went wrong and your human partner wants to know w">Use when a superpowers session went wrong and your human partner wants to know w</td>
+        </tr>
+        
+        <tr>
+          <td><strong>discover-assets</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"'Finds and inspects data assets within Google Cloud. Use for any question that">\"'Finds and inspects data assets within Google Cloud. Use for any question that</td>
+        </tr>
+        
+        <tr>
+          <td><strong>discovering-gcp-data-assets</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Finds and inspects data assets within Google Cloud. Relevant when any of the">\"| Finds and inspects data assets within Google Cloud. Relevant when any of the</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dispatching-parallel-agents</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when facing 2+ independent tasks that can be worked on without shared stat">\"Use when facing 2+ independent tasks that can be worked on without shared stat</td>
+        </tr>
+        
+        <tr>
+          <td><strong>docx</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Use this skill whenever the user wants to create, read, edit, or manipulate">\"\\"Use this skill whenever the user wants to create, read, edit, or manipulate</td>
+        </tr>
+        
+        <tr>
+          <td><strong>eigent-subagent</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK-PC2 (192.168.1.9:5001 / 100.113.2.19:5001) 上で常時稼働しているマルチエージェントシステム「Eigent ">\"YDK-PC2 (192.168.1.9:5001 / 100.113.2.19:5001) 上で常時稼働しているマルチエージェントシステム「Eigent </td>
+        </tr>
+        
+        <tr>
+          <td><strong>enforcing-resource-attribution</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"'Enforces resource attribution for CLI commands. Use this skill whenever you a">\"'Enforces resource attribution for CLI commands. Use this skill whenever you a</td>
+        </tr>
+        
+        <tr>
+          <td><strong>executing-plans</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when executing an implementation plan in the current session as the implem">\"Use when executing an implementation plan in the current session as the implem</td>
+        </tr>
+        
+        <tr>
+          <td><strong>find-skills</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Helps users discover and install agent skills when they ask questions like "how ">Helps users discover and install agent skills when they ask questions like "how </td>
+        </tr>
+        
+        <tr>
+          <td><strong>finishing-a-development-branch</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when implementation is complete, all tests pass, and you need to decide ho">\"Use when implementation is complete, all tests pass, and you need to decide ho</td>
+        </tr>
+        
+        <tr>
+          <td><strong>freecad-arch-automation</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"FreeCAD 1.1 (freecadcmd.exe / freecad.exe) を自動操作し、Google Workspace フルスイート（Goog">\"FreeCAD 1.1 (freecadcmd.exe / freecad.exe) を自動操作し、Google Workspace フルスイート（Goog</td>
+        </tr>
+        
+        <tr>
+          <td><strong>frontend-ui-engineering</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Builds production-quality, accessible, responsive user-facing UIs.\">\"Builds production-quality, accessible, responsive user-facing UIs.\</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-data-pipelines</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"'Primary entry point for building, managing, and orchestrating data pipelines ">\"'Primary entry point for building, managing, and orchestrating data pipelines </td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-dataflow</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Guides writing, packaging, executing, and troubleshooting Apache Beam pipeli">\"| Guides writing, packaging, executing, and troubleshooting Apache Beam pipeli</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-pipeline-orchestration</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"This skill helps the agent generate or update orchestration pipeline definitio">\"This skill helps the agent generate or update orchestration pipeline definitio</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-pipeline-resource-provisioning</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Automates declarative resource creation and provisioning for data pipelines,">\"| Automates declarative resource creation and provisioning for data pipelines,</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-spark</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Develops, optimizes and runs PySpark/Spark code on Managed Spark (Dataproc c">\"| Develops, optimizes and runs PySpark/Spark code on Managed Spark (Dataproc c</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gcp-spark-troubleshooting</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Provides expert guidance for troubleshooting Google Cloud Spark and Dataproc w">\"Provides expert guidance for troubleshooting Google Cloud Spark and Dataproc w</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gemini-enterprise-agent-builder</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)">\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gemini-enterprise-datastore</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)">\"\\"Google Cloud Gemini Enterprise (Discovery Engine / Vertex AI Agent Builder)</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gh</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Patterns for invoking the GitHub CLI (gh) from agents. Covers structured outpu">\"Patterns for invoking the GitHub CLI (gh) from agents. Covers structured outpu</td>
+        </tr>
+        
+        <tr>
+          <td><strong>gh-skill</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Manage agent skills with gh skill. Use this skill to discover, preview, instal">\"Manage agent skills with gh skill. Use this skill to discover, preview, instal</td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-adk-code</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-deploy</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-eval</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-observability</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-publish</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-scaffold</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-agents-cli-workflow</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-antigravity-sdk</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Design, implement, and debug autonomous AI agents and multi-agent systems using ">Design, implement, and debug autonomous AI agents and multi-agent systems using </td>
+        </tr>
+        
+        <tr>
+          <td><strong>google-cloud-auth-verification</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Mandatory Step 0 pre-flight execution order and authentication verification fo">\"Mandatory Step 0 pre-flight execution order and authentication verification fo</td>
+        </tr>
+        
+        <tr>
+          <td><strong>grill-me</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"A relentless interview to sharpen a plan or design.\">\"A relentless interview to sharpen a plan or design.\</td>
+        </tr>
+        
+        <tr>
+          <td><strong>line-liff-automation</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"LINE公式アカウント、Messaging API、LINEミニアプリ、およびLIFF (LINE Front-end Framework) を自動で操作・">\"LINE公式アカウント、Messaging API、LINEミニアプリ、およびLIFF (LINE Front-end Framework) を自動で操作・</td>
+        </tr>
+        
+        <tr>
+          <td><strong>local-code</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- Antigravity CLI (/local-code) やチャットから、クラウド側のトークンやシート枠を一切消費せず、YDK 3拠点ローカルAIク">\">- Antigravity CLI (/local-code) やチャットから、クラウド側のトークンやシート枠を一切消費せず、YDK 3拠点ローカルAIク</td>
+        </tr>
+        
+        <tr>
+          <td><strong>managing-python-dependencies</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Ensures proper Python dependency management, avoiding global `pip install` a">\"| Ensures proper Python dependency management, avoiding global `pip install` a</td>
+        </tr>
+        
+        <tr>
+          <td><strong>microsoft-foundry</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry ">\"\\"Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry </td>
+        </tr>
+        
+        <tr>
+          <td><strong>ml-best-practices</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| CRITICAL RULE: You MUST use this skill whenever the task involves any machin">\"| CRITICAL RULE: You MUST use this skill whenever the task involves any machin</td>
+        </tr>
+        
+        <tr>
+          <td><strong>modern-web-guidance</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="|">|</td>
+        </tr>
+        
+        <tr>
+          <td><strong>next-dev-loop</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title=">">></td>
+        </tr>
+        
+        <tr>
+          <td><strong>notebook-guidance</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"|- This skill guides the use of Jupyter notebooks for data analysis, explorati">\"|- This skill guides the use of Jupyter notebooks for data analysis, explorati</td>
+        </tr>
+        
+        <tr>
+          <td><strong>notebooklm</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td><span class="threat-alert">⚠️ 8</span></td>
+          <td class="desc-cell" title="Install, authenticate, troubleshoot, and operate Gemini Notebook through the not">Install, authenticate, troubleshoot, and operate Gemini Notebook through the not</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ollama-subagent</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK-PC2 (192.168.1.9:11434) のローカルOllama (qwen3.5:4b / gemma4:12b / qwen3.8:27b">\"YDK-PC2 (192.168.1.9:11434) のローカルOllama (qwen3.5:4b / gemma4:12b / qwen3.8:27b</td>
+        </tr>
+        
+        <tr>
+          <td><strong>pdf</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use this skill whenever the user wants to do anything with PDF files.\">\"Use this skill whenever the user wants to do anything with PDF files.\</td>
+        </tr>
+        
+        <tr>
+          <td><strong>permissioned-github</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Guidelines for interacting with GitHub and request permissions from the user w">\"Guidelines for interacting with GitHub and request permissions from the user w</td>
+        </tr>
+        
+        <tr>
+          <td><strong>pptx</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Use this skill any time a .pptx file is involved in any way — as input, out">\"\\"Use this skill any time a .pptx file is involved in any way — as input, out</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-changelog-update</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Prepare or rewrite REA release changelogs and GitHub release notes from pinned">\"Prepare or rewrite REA release changelogs and GitHub release notes from pinned</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-ci-tests-audit</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Audit REA CI and test suites for correctness, fixture drift, false passes, and">\"Audit REA CI and test suites for correctness, fixture drift, false passes, and</td>
+        </tr>
+        
+        <tr>
+          <td><strong>rea-tool-design</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Design or change REA investigation tools, CLI/MCP contracts, provider capabili">\"Design or change REA investigation tools, CLI/MCP contracts, provider capabili</td>
+        </tr>
+        
+        <tr>
+          <td><strong>receiving-code-review</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when receiving code review feedback, before implementing suggestions, espe">\"Use when receiving code review feedback, before implementing suggestions, espe</td>
+        </tr>
+        
+        <tr>
+          <td><strong>requesting-code-review</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when completing tasks, implementing major features, or before merging to v">\"Use when completing tasks, implementing major features, or before merging to v</td>
+        </tr>
+        
+        <tr>
+          <td><strong>reverse-engineer-anything</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and">\"Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and</td>
+        </tr>
+        
+        <tr>
+          <td><strong>saga</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Run an autonomous, spec-driven development "saga" for medium-to-large features u">Run an autonomous, spec-driven development "saga" for medium-to-large features u</td>
+        </tr>
+        
+        <tr>
+          <td><strong>schema-mapping</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Guides the process of analyzing, mapping, and documenting transformations betw">\"Guides the process of analyzing, mapping, and documenting transformations betw</td>
+        </tr>
+        
+        <tr>
+          <td><strong>security-audit</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Security guidance and vulnerability review for codebases, APIs, services, CLI ">\"Security guidance and vulnerability review for codebases, APIs, services, CLI </td>
+        </tr>
+        
+        <tr>
+          <td><strong>security-scan</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Find vulnerabilities in the current source of a whole repository or selecte">\"\\"Find vulnerabilities in the current source of a whole repository or selecte</td>
+        </tr>
+        
+        <tr>
+          <td><strong>seo</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Comprehensive SEO analysis for any website or business type.\">\"\\"Comprehensive SEO analysis for any website or business type.\</td>
+        </tr>
+        
+        <tr>
+          <td><strong>skill-creator</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Create new skills, modify and improve existing skills, and measure skill perfo">\"Create new skills, modify and improve existing skills, and measure skill perfo</td>
+        </tr>
+        
+        <tr>
+          <td><strong>skill-repair</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"| Use this to fix and re-install agent skills that have failed installation. T">\"| Use this to fix and re-install agent skills that have failed installation. T</td>
+        </tr>
+        
+        <tr>
+          <td><strong>subagent-driven-development</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when executing implementation plans with independent tasks in the current ">\"Use when executing implementation plans with independent tasks in the current </td>
+        </tr>
+        
+        <tr>
+          <td><strong>systematic-debugging</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when encountering any bug, test failure, or unexpected behavior, before pr">\"Use when encountering any bug, test failure, or unexpected behavior, before pr</td>
+        </tr>
+        
+        <tr>
+          <td><strong>tailscale</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td><span class="threat-alert">⚠️ 2</span></td>
+          <td class="desc-cell" title=">-">>-</td>
+        </tr>
+        
+        <tr>
+          <td><strong>task-coordination-strategies</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Decompose complex tasks, design dependency graphs, and coordinate multi-agent ">\"Decompose complex tasks, design dependency graphs, and coordinate multi-agent </td>
+        </tr>
+        
+        <tr>
+          <td><strong>team-agent-orchestration</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Run team-based orchestration for agent squads: work items with owners and scope,">Run team-based orchestration for agent squads: work items with owners and scope,</td>
+        </tr>
+        
+        <tr>
+          <td><strong>team-composition-patterns</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Design optimal agent team compositions with sizing heuristics, preset configur">\"Design optimal agent team compositions with sizing heuristics, preset configur</td>
+        </tr>
+        
+        <tr>
+          <td><strong>test-driven-development</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when implementing any feature or bugfix, before writing implementation cod">\"Use when implementing any feature or bugfix, before writing implementation cod</td>
+        </tr>
+        
+        <tr>
+          <td><strong>turborepo</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Configure and troubleshoot Turborepo repositories. Use when working with turbo">\"Configure and troubleshoot Turborepo repositories. Use when working with turbo</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ui-ux-pro-max</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="UI/UX design intelligence for web, mobile, and desktop. This skill should be use">UI/UX design intelligence for web, mobile, and desktop. This skill should be use</td>
+        </tr>
+        
+        <tr>
+          <td><strong>using-agent-skills</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Discovers and invokes agent skills. Use when starting a session, or when you n">\"Discovers and invokes agent skills. Use when starting a session, or when you n</td>
+        </tr>
+        
+        <tr>
+          <td><strong>using-git-worktrees</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when starting feature work that needs isolation from current workspace or ">\"Use when starting feature work that needs isolation from current workspace or </td>
+        </tr>
+        
+        <tr>
+          <td><strong>using-superpowers</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when starting any conversation - establishes how to find and use skills, r">\"Use when starting any conversation - establishes how to find and use skills, r</td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-cli-with-tokens</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Deploy and manage projects on Vercel using token-based authentication. Use when ">Deploy and manage projects on Vercel using token-based authentication. Use when </td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-composition-patterns</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"React composition patterns that scale. Use when refactoring components with bo">\"React composition patterns that scale. Use when refactoring components with bo</td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-react-best-practices</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"React and Next.js performance optimization guidelines from Vercel Engineering.">\"React and Next.js performance optimization guidelines from Vercel Engineering.</td>
+        </tr>
+        
+        <tr>
+          <td><strong>vercel-react-view-transitions</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Guide for implementing smooth, native-feeling animations using React's View Tr">\"Guide for implementing smooth, native-feeling animations using React's View Tr</td>
+        </tr>
+        
+        <tr>
+          <td><strong>verification-before-completion</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when about to claim work is complete, fixed, or passing, before committing">\"Use when about to claim work is complete, fixed, or passing, before committing</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-design-guidelines</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Review UI code for Web Interface Guidelines compliance. Use when asked to "revie">Review UI code for Web Interface Guidelines compliance. Use when asked to "revie</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-research</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Searches multiple web sources, synthesizes findings, and produces cited resear">\"Searches multiple web sources, synthesizes findings, and produces cited resear</td>
+        </tr>
+        
+        <tr>
+          <td><strong>web-search</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="Web search and content extraction with Tavily and Exa via inference.sh CLI. Apps">Web search and content extraction with Tavily and Exa via inference.sh CLI. Apps</td>
+        </tr>
+        
+        <tr>
+          <td><strong>writing-plans</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when you have a spec or requirements for a multi-step task, before touchin">\"Use when you have a spec or requirements for a multi-step task, before touchin</td>
+        </tr>
+        
+        <tr>
+          <td><strong>writing-skills</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-lock">🔒 Lock</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Use when creating new skills, editing existing skills, or verifying skills wor">\"Use when creating new skills, editing existing skills, or verifying skills wor</td>
+        </tr>
+        
+        <tr>
+          <td><strong>xlsx</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Use this skill any time a spreadsheet file is the primary input or output.\">\"\\"Use this skill any time a spreadsheet file is the primary input or output.\</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-agent-orchestrator</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDKシステムの全エージェント群（PC2ローカルOllama、PC2 Eigent 8専門エージェントWorkforce、PC2 Agent Server ">\"YDKシステムの全エージェント群（PC2ローカルOllama、PC2 Eigent 8専門エージェントWorkforce、PC2 Agent Server </td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-aprint-studio</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"C:\\Program Files\\Aprint_x64 (Aprint Ver26.0) の全機能をAIエージェント向けにリビルドした『YDK A">\"\\"C:\\Program Files\\Aprint_x64 (Aprint Ver26.0) の全機能をAIエージェント向けにリビルドした『YDK A</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-browser-context-remediator</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"ブラウジング中のWebページ（Chrome / Edge 全プロファイルの直近閲覧タブ・開いているウィンドウ・エラーメッセージ内URL）を自動読み込みし、現">\"ブラウジング中のWebページ（Chrome / Edge 全プロファイルの直近閲覧タブ・開いているウィンドウ・エラーメッセージ内URL）を自動読み込みし、現</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-gcp-cost-quota-optimizer</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Vertex AI / Gemini Enterprise の「429 Resource exhausted」エラーの根本解決・再発防止、および Googl">\"Vertex AI / Gemini Enterprise の「429 Resource exhausted」エラーの根本解決・再発防止、および Googl</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-github-exe-doctor</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"GitHubダウンロード失敗の解消、EXEの依存DLL欠損・Authenticode署名・Windows 11 Smart App Control (Eve">\"GitHubダウンロード失敗の解消、EXEの依存DLL欠損・Authenticode署名・Windows 11 Smart App Control (Eve</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-google-site-updater</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\">- 登録したGoogleアカウントのGoogleサイトを、既定のフォルダ（Dropzone）にアップロードされた資料（PDF、画像、Excel/CSV、M">\">- 登録したGoogleアカウントのGoogleサイトを、既定のフォルダ（Dropzone）にアップロードされた資料（PDF、画像、Excel/CSV、M</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-highspeed-share</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK 全デバイス高速有線・ローカル共有ハブ (`C:\YDK_Shared` / v2.0.0) をAIエージェントから直接操作・管理するスキル。2.5G">\"YDK 全デバイス高速有線・ローカル共有ハブ (`C:\YDK_Shared` / v2.0.0) をAIエージェントから直接操作・管理するスキル。2.5G</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-kakemasse-studio</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"REAで解析・再構築した『瞬簡PDF 書けまっせ 2024』(PDFWrite.exe / PDFWriteCmd.exe) 互換エンジンを用いて、任意のP">\"REAで解析・再構築した『瞬簡PDF 書けまっせ 2024』(PDFWrite.exe / PDFWriteCmd.exe) 互換エンジンを用いて、任意のP</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-live-kvm</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"PC1の1モニター環境を維持したまま、富士通PRIMERGYサーバーやPC2母艦ハブの画面を常時共有（標準RDPウィンドウ表示・Webカメラ/キャプチャカー">\"PC1の1モニター環境を維持したまま、富士通PRIMERGYサーバーやPC2母艦ハブの画面を常時共有（標準RDPウィンドウ表示・Webカメラ/キャプチャカー</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-material-overlord</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDKシステム全8階層・53体のAIエージェントの頂点に君臨する最高統括ボス「YDKマテリアル（全AI統括ボス・頼れる姉 / BOSS-00）」を召喚・操作">\"YDKシステム全8階層・53体のAIエージェントの頂点に君臨する最高統括ボス「YDKマテリアル（全AI統括ボス・頼れる姉 / BOSS-00）」を召喚・操作</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-bluelace-freecad-ai-studio</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_05_bluelace_freecad_ai_studio.md) から自動生成された「BlueL">\"Geminiノートブック専用DB (TargetSpec_05_bluelace_freecad_ai_studio.md) から自動生成された「BlueL</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-cue-nanami-instant-print-card</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_04_cue_nanami_instant_print_card.md) から自動生成された「YD">\"Geminiノートブック専用DB (TargetSpec_04_cue_nanami_instant_print_card.md) から自動生成された「YD</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-gdock-mfp-ai-filing</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (複合機ファイリンク.pdf) から自動生成された「YDK G-DOCK 複合機AIファイリング＆スロット型自動仕分けシス">\"Geminiノートブック専用DB (複合機ファイリンク.pdf) から自動生成された「YDK G-DOCK 複合機AIファイリング＆スロット型自動仕分けシス</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-gemini-code-material-mcp</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (gemini-code-1793449836887.md) から自動生成された「YDK Material & MCP H">\"Geminiノートブック専用DB (gemini-code-1793449836887.md) から自動生成された「YDK Material & MCP H</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-material-order-margin-simulator</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_01_YDK_現場資材即時手配＆粗利シミュレーター.md) から自動生成された「YDK 現場資材・">\"Geminiノートブック専用DB (TargetSpec_01_YDK_現場資材即時手配＆粗利シミュレーター.md) から自動生成された「YDK 現場資材・</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-equipment-quick-check</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"\\"Geminiノートブック専用DB (TargetSpec_Auto_pc2_equipment_quick_check.md) から自動生成された「🎯">\"\\"Geminiノートブック専用DB (TargetSpec_Auto_pc2_equipment_quick_check.md) から自動生成された「🎯</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-microapps-db-suite</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_02_pc2_microapps_db_suite.md) から自動生成された「YDK-PC2 全">\"Geminiノートブック専用DB (TargetSpec_02_pc2_microapps_db_suite.md) から自動生成された「YDK-PC2 全</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nb-pc2-smartport-direct-uploader</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Geminiノートブック専用DB (TargetSpec_03_pc2_smartport_direct_uploader.md) から自動生成された「YD">\"Geminiノートブック専用DB (TargetSpec_03_pc2_smartport_direct_uploader.md) から自動生成された「YD</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-nmap-toolkit</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Nmap 7.992 (nmap-7.992-1.src.rpm) からリビルドされたAIエージェント向けネットワーク資産管理・診断ツール＆リファレンスDB">\"Nmap 7.992 (nmap-7.992-1.src.rpm) からリビルドされたAIエージェント向けネットワーク資産管理・診断ツール＆リファレンスDB</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-notebook-feature-builder</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"開発時の目標となる参考資料（仕様書・PDF・Markdown・JSON・CSV・HTML等）を専用フォルダ（Target_Reference_Dropzon">\"開発時の目標となる参考資料（仕様書・PDF・Markdown・JSON・CSV・HTML等）を専用フォルダ（Target_Reference_Dropzon</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-npcap-diagnostics</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Npcap 1.89 & Npcap SDK 1.16 をAIエージェント用にリビルドした統合ネットワーク診断・パケット解析・YDKインフラ疎通監視スキル＆">\"Npcap 1.89 & Npcap SDK 1.16 をAIエージェント用にリビルドした統合ネットワーク診断・パケット解析・YDKインフラ疎通監視スキル＆</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-pc2-autonomous-factory</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"Drive YDK-PC2 Autonomous Factory (Pure-C11 :8196, ydk-pc2-factory-cli-c.exe, y">\"Drive YDK-PC2 Autonomous Factory (Pure-C11 :8196, ydk-pc2-factory-cli-c.exe, y</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-physical-kvm</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"AI-driven hardware IP-KVM & CH9329 virtual HID controller for headless BIOS au">\"AI-driven hardware IP-KVM & CH9329 virtual HID controller for headless BIOS au</td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-smart-seal-studio</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"YDK スマート電子印鑑スタジオ（YDK Smart Seal Studio）をAIエージェントから直接操作し、会社実印（株式会社YDKリノベーション / ">\"YDK スマート電子印鑑スタジオ（YDK Smart Seal Studio）をAIエージェントから直接操作し、会社実印（株式会社YDKリノベーション / </td>
+        </tr>
+        
+        <tr>
+          <td><strong>ydk-task-tracker</strong></td>
+          <td><span class="scope-tag">gemini_skills</span></td>
+          <td><span class="tag tag-custom">⚡ Custom</span></td>
+          <td><span class="badge badge-ok">HEALTHY</span></td>
+          <td><span class="threat-safe">0</span></td>
+          <td class="desc-cell" title="\"マスター（阿部裕樹様）の忘れ防止のため、全計画の進捗状況と残タスク（Residual Tasks）の確認・更新・エージェント間共有を行うスキル。会話開始時の">\"マスター（阿部裕樹様）の忘れ防止のため、全計画の進捗状況と残タスク（Residual Tasks）の確認・更新・エージェント間共有を行うスキル。会話開始時の</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
